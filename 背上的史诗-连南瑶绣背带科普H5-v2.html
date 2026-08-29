@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>背上的史诗 — 连南瑶绣背带科普</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#161210;--paper:#EDE6D8;--cinnabar:#B02A2A;--indigo:#1E3A52;--ochre:#C8954A;
+  --jade:#3A6B5A;--ivory:#F5F0E4;
+}
+html,body{background:var(--ink);color:var(--paper);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+body{max-width:480px;margin:0 auto;position:relative;background:
+  radial-gradient(circle at 20% 10%,rgba(176,42,42,.06) 0,transparent 40%),
+  radial-gradient(circle at 80% 60%,rgba(200,149,74,.05) 0,transparent 40%),
+  var(--ink)}
+.screen{min-height:100vh;padding:48px 28px 60px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+/* 页面角落装饰纹样 */
+.screen::before{content:"";position:absolute;top:16px;right:16px;width:48px;height:48px;opacity:.12;
+  background:repeating-linear-gradient(45deg,var(--cinnabar) 0,var(--cinnabar) 1px,transparent 1px,transparent 6px),
+  repeating-linear-gradient(-45deg,var(--cinnabar) 0,var(--cinnabar) 1px,transparent 1px,transparent 6px);
+  border:1px solid var(--cinnabar)}
+.screen::after{content:"";position:absolute;bottom:16px;left:16px;width:36px;height:36px;opacity:.1;
+  border:1px solid var(--ochre);transform:rotate(45deg)}
+h1{font-family:"Noto Serif SC",serif;font-size:40px;font-weight:700;letter-spacing:6px;margin-bottom:16px;color:var(--ivory)}
+h2{font-family:"Noto Serif SC",serif;font-size:26px;font-weight:700;margin-bottom:8px;color:var(--cinnabar);letter-spacing:3px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:24px;background:var(--cinnabar);display:inline-block}
+h3{font-size:19px;font-weight:600;margin-bottom:14px;color:var(--ivory);letter-spacing:1px}
+p{font-size:15px;line-height:2;margin-bottom:10px;opacity:.92}
+.subtitle{font-size:14px;opacity:.55;letter-spacing:3px;margin-bottom:36px}
+.hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;opacity:.45;animation:bounce 2s infinite;letter-spacing:2px}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cinnabar),var(--ochre));z-index:999;transition:width .3s}
+.tag{display:inline-block;padding:5px 14px;border:1px solid var(--cinnabar);color:var(--cinnabar);font-size:12px;border-radius:2px;margin-bottom:18px;letter-spacing:2px;width:fit-content}
+.step-num{font-size:52px;font-family:"Noto Serif SC",serif;color:var(--cinnabar);opacity:.25;font-weight:700;line-height:1}
+.btn{display:inline-block;padding:12px 28px;background:var(--cinnabar);color:var(--ivory);border:none;border-radius:4px;font-size:15px;cursor:pointer;margin:8px 4px;transition:all .2s;letter-spacing:1px}
+.btn:active{transform:scale(.96)}
+.btn-outline{background:transparent;border:1px solid var(--paper);color:var(--paper)}
+.btn-gold{background:var(--ochre);color:var(--ink)}
+.btn-small{padding:8px 16px;font-size:13px}
+.divider{width:60px;height:2px;background:linear-gradient(90deg,var(--cinnabar),transparent);margin:16px 0 20px}
+
+/* 封面盘王印 */
+.cover-ornament{width:220px;height:220px;margin:0 auto 44px;position:relative}
+.cover-ring{position:absolute;inset:0;border:2px solid var(--cinnabar);animation:grow 1.5s ease-out forwards;opacity:0}
+.cover-ring.r2{inset:18px;border-color:var(--ochre);animation-delay:.2s}
+.cover-ring.r3{inset:36px;border-color:var(--cinnabar);animation-delay:.4s}
+.cover-core{position:absolute;inset:54px;display:grid;grid-template-columns:1fr 1fr;gap:3px;animation:grow 1.5s .6s ease-out forwards;opacity:0}
+.cover-core div{border:1px solid var(--ochre)}
+.cover-diamond{position:absolute;top:50%;left:50%;width:30px;height:30px;transform:translate(-50%,-50%) rotate(45deg);background:var(--cinnabar);animation:grow 1.5s .8s ease-out forwards;opacity:0}
+@keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1) rotate(var(--rot,0));opacity:1}}
+.cover-diamond{--rot:45deg}
+@keyframes growD{from{transform:translate(-50%,-50%) rotate(45deg) scale(0);opacity:0}to{transform:translate(-50%,-50%) rotate(45deg) scale(1);opacity:1}}
+.cover-diamond{animation:growD 1.5s .8s ease-out forwards}
+
+/* 吊脚楼剪影 */
+.diaojiao{position:absolute;bottom:0;left:0;right:0;height:100px;opacity:.12}
+.diaojiao svg{width:100%;height:100%}
+
+/* 工序动画 */
+.needle-area{height:100px;position:relative;margin:16px 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.needle-area::before{content:"";position:absolute;left:10%;right:10%;height:1px;background:repeating-linear-gradient(90deg,var(--paper) 0,var(--paper) 4px,transparent 4px,transparent 8px);opacity:.3}
+.thread{width:4px;height:40px;background:var(--cinnabar);position:absolute;left:20%;border-radius:2px;animation:sew 2.5s infinite}
+.thread::after{content:"";position:absolute;bottom:-6px;left:-3px;width:10px;height:10px;border:2px solid var(--cinnabar);border-radius:50%;background:var(--ink)}
+@keyframes sew{0%{left:15%;transform:rotate(-15deg)}25%{left:45%;transform:rotate(10deg)}50%{left:75%;transform:rotate(-10deg)}75%{left:45%;transform:rotate(15deg)}100%{left:15%;transform:rotate(-15deg)}}
+.step-visual{width:100%;height:120px;margin:16px 0;display:flex;align-items:center;justify-content:center;gap:12px}
+
+/* 纹样网格 */
+.pattern-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}
+.pattern-item{aspect-ratio:1;background:rgba(237,230,216,.05);border:1px solid rgba(200,149,74,.2);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;padding:6px}
+.pattern-item:active{transform:scale(.9);border-color:var(--cinnabar);background:rgba(176,42,42,.1)}
+.pattern-item svg{width:70%;height:70%}
+.pattern-label{font-size:10px;margin-top:4px;opacity:.7;letter-spacing:1px}
+
+/* 弹窗 */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;display:none;align-items:center;justify-content:center;padding:28px;backdrop-filter:blur(4px)}
+.modal-overlay.active{display:flex}
+.modal{background:var(--ivory);color:var(--ink);border-radius:4px;padding:28px 24px;max-width:360px;width:100%;position:relative;animation:modalIn .3s;border-top:4px solid var(--cinnabar)}
+@keyframes modalIn{from{transform:scale(.85) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.modal h3{color:var(--cinnabar);margin-bottom:10px;font-size:20px}
+.modal p{color:var(--ink);font-size:14px;line-height:1.9}
+.modal-close{position:absolute;top:10px;right:14px;font-size:22px;cursor:pointer;color:#999;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+.modal-pattern{width:60px;height:60px;margin:0 auto 14px;display:block}
+
+/* 测验 */
+.quiz-option{display:block;width:100%;padding:14px 16px;margin:8px 0;background:rgba(237,230,216,.05);border:1px solid rgba(237,230,216,.15);border-radius:4px;color:var(--paper);font-size:14px;cursor:pointer;text-align:left;transition:all .2s}
+.quiz-option:active{transform:scale(.98)}
+.quiz-option.correct{background:rgba(176,42,42,.25);border-color:var(--cinnabar)}
+.quiz-option.wrong{background:rgba(112,76,55,.3);border-color:var(--ochre);opacity:.5}
+.quiz-explain{font-size:13px;color:var(--ochre);margin-top:10px;padding:12px;background:rgba(200,149,74,.1);border-left:3px solid var(--ochre);border-radius:2px;display:none;line-height:1.8}
+.quiz-explain.show{display:block}
+.quiz-score{text-align:center;padding:20px 0}
+.quiz-score .score-num{font-size:52px;font-family:"Noto Serif SC",serif;color:var(--cinnabar)}
+
+/* 挑绣工坊 */
+.pattern-select{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.pattern-sel-btn{padding:8px 14px;background:rgba(237,230,216,.06);border:1px solid rgba(237,230,216,.15);border-radius:20px;font-size:13px;cursor:pointer;color:var(--paper);transition:all .2s}
+.pattern-sel-btn.active{background:var(--cinnabar);border-color:var(--cinnabar)}
+.embroidery-box{display:flex;gap:18px;align-items:flex-start;justify-content:center;margin:16px 0}
+.ref-wrap,.draw-wrap{display:flex;flex-direction:column;align-items:center}
+.ref-grid,.draw-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.ref-grid{width:90px}
+.draw-grid{width:190px}
+.ref-cell{aspect-ratio:1;background:rgba(237,230,216,.08);border-radius:1px}
+.ref-cell.on{background:var(--cinnabar)}
+.draw-cell{aspect-ratio:1;background:rgba(237,230,216,.06);border:1px solid rgba(237,230,216,.08);border-radius:1px;cursor:pointer;transition:all .12s}
+.draw-cell.stitched{background:var(--cinnabar);box-shadow:0 0 4px rgba(176,42,42,.4)}
+.draw-cell.hint{background:rgba(176,42,42,.35);animation:hintPulse 1s infinite}
+@keyframes hintPulse{0%,100%{opacity:.35}50%{opacity:.9}}
+.ref-label,.draw-label{font-size:11px;opacity:.5;margin-bottom:6px;letter-spacing:1px}
+
+/* 配色实验室 - 背带预览 */
+.belt-stage{width:100%;display:flex;justify-content:center;margin:20px 0 10px;perspective:600px}
+.belt-3d{width:220px;height:320px;position:relative;transform:rotateY(-5deg);transition:all .6s}
+/* 丁字形背带结构 */
+.belt-strap{position:absolute;top:0;left:50%;transform:translateX(-50%);width:130px;height:70px;border-radius:4px 4px 0 0;transition:all .5s}
+.belt-strap::before{content:"";position:absolute;top:8px;left:8px;right:8px;height:3px;opacity:.4}
+.belt-strap::after{content:"";position:absolute;bottom:8px;left:8px;right:8px;height:3px;opacity:.4}
+.belt-main{position:absolute;top:62px;left:50%;transform:translateX(-50%);width:170px;height:220px;border-radius:0 0 4px 4px;transition:all .5s;overflow:hidden}
+/* 背带绣片区 */
+.belt-embroider{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:120px;height:140px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
+.belt-embroider .e-row{display:flex;gap:6px}
+.belt-embroider .e-unit{width:28px;height:28px;transition:all .5s}
+/* 穗子 */
+.belt-tassels{position:absolute;bottom:0;left:0;right:0;height:28px;display:flex;justify-content:center;gap:3px}
+.belt-tassels span{width:6px;height:100%;border-radius:0 0 3px 3px;transition:all .5s}
+.belt-tassels span:nth-child(odd){height:85%}
+.belt-tassels span:nth-child(even){height:100%}
+.color-swatches{display:flex;gap:14px;justify-content:center;margin:18px 0 10px;flex-wrap:wrap}
+.swatch{width:52px;height:52px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .25s;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.swatch.active{border-color:var(--ivory);transform:scale(1.12)}
+.swatch span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;opacity:.65}
+
+/* 壁纸生成 */
+.wallpaper-preview{width:240px;height:360px;margin:20px auto;border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:all .4s;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.wallpaper-preview::before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.15)}
+.wallpaper-preview svg{width:130px;height:130px;opacity:.85}
+.choice-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.choice-btn{padding:8px 14px;background:rgba(237,230,216,.06);border:1px solid rgba(237,230,216,.15);border-radius:20px;font-size:13px;cursor:pointer;color:var(--paper);transition:all .2s}
+.choice-btn.active{background:var(--cinnabar);border-color:var(--cinnabar)}
+
+/* 明信片 */
+.postcard-input{width:100%;padding:12px 16px;background:rgba(237,230,216,.07);border:1px solid rgba(237,230,216,.18);border-radius:4px;color:var(--paper);font-size:15px;margin:8px 0;outline:none;transition:border-color .2s}
+.postcard-input:focus{border-color:var(--cinnabar)}
+.postcard-input::placeholder{color:rgba(237,230,216,.35)}
+.postcard-preview{width:280px;height:400px;margin:20px auto;background:var(--ivory);border-radius:4px;position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5);display:none}
+.postcard-preview::before{content:"";position:absolute;inset:10px;border:1px solid rgba(176,42,42,.2)}
+.postcard-pattern{position:absolute;top:36px;left:50%;transform:translateX(-50%);width:110px;height:110px}
+.postcard-name{position:absolute;top:175px;left:0;right:0;text-align:center;font-family:"Noto Serif SC",serif;font-size:22px;color:var(--ink);font-weight:700;letter-spacing:2px}
+.postcard-msg{position:absolute;top:218px;left:20px;right:20px;text-align:center;font-size:15px;color:var(--cinnabar);letter-spacing:2px;line-height:1.6}
+.postcard-footer{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:10px;color:#999;letter-spacing:1px}
+.postcard-seal{position:absolute;top:24px;right:24px;width:36px;height:36px;border:2px solid var(--cinnabar);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--cinnabar);transform:rotate(-12deg);opacity:.7}
+
+/* 尾页 */
+.end-ornament{width:140px;height:140px;margin:0 auto 36px;position:relative}
+.end-ornament .eo1{position:absolute;inset:0;border:2px solid var(--cinnabar)}
+.end-ornament .eo2{position:absolute;inset:16px;border:1px solid var(--ochre)}
+.end-ornament .eo3{position:absolute;inset:32px;background:var(--cinnabar);opacity:.2}
+.end-ornament .eo4{position:absolute;top:50%;left:50%;width:24px;height:24px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid var(--ochre)}
+
+/* 分享提示 */
+.share-tip{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:2000;display:none;align-items:center;justify-content:center;flex-direction:column;padding:40px;text-align:center}
+.share-tip.show{display:flex}
+.share-tip p{font-size:16px;margin-bottom:6px}
+.share-tip .arrow{font-size:36px;margin-bottom:14px;animation:bounce 1.5s infinite}
+
+/* 背景装饰大纹样 */
+.bg-pattern{position:absolute;opacity:.04;pointer-events:none}
+.bg-pattern.tl{top:-20px;left:-20px;width:160px;height:160px}
+.bg-pattern.br{bottom:-20px;right:-20px;width:140px;height:140px}
+</style>
+</head>
+<body>
+<div class="progress" id="progressBar"></div>
+
+<!-- 第1屏 封面 -->
+<section class="screen" style="align-items:center;text-align:center">
+  <div class="cover-ornament">
+    <div class="cover-ring"></div>
+    <div class="cover-ring r2"></div>
+    <div class="cover-ring r3"></div>
+    <div class="cover-core"><div></div><div></div><div></div><div></div></div>
+    <div class="cover-diamond"></div>
+  </div>
+  <h1>背上的史诗</h1>
+  <p class="subtitle">连南八排瑶 · 瑶绣背带科普</p>
+  <div style="width:80px;height:1px;background:var(--ochre);margin:0 auto 20px;opacity:.5"></div>
+  <p style="font-size:13px;opacity:.5;letter-spacing:2px">一针一线 · 背负千年</p>
+  <div class="hint">↑ 向上滑动</div>
+</section>
+
+<!-- 第2屏 溯源地域 -->
+<section class="screen">
+  <svg class="bg-pattern tl" viewBox="0 0 100 100"><polygon points="50,0 100,50 50,100 0,50" fill="none" stroke="#C8954A" stroke-width="1"/><polygon points="50,20 80,50 50,80 20,50" fill="none" stroke="#C8954A" stroke-width="1"/></svg>
+  <span class="tag">溯 源</span>
+  <h2>瑶山背带</h2>
+  <div class="divider"></div>
+  <p>瑶绣背带，是连南八排瑶的「母亲艺术」。</p>
+  <p>一条背带，既是背负孩童的实用器物，也承载着瑶族千年迁徙的历史与族群记忆。</p>
+  <p style="margin-top:16px;font-size:13px;opacity:.55;border-left:2px solid var(--ochre);padding-left:12px">「背带」谐音「背代」——一代背一代，代代相传。</p>
+  <div class="diaojiao">
+    <svg viewBox="0 0 400 100" fill="currentColor">
+      <path d="M0 100 L0 65 L25 65 L25 38 L42 38 L42 65 L70 65 L70 30 L88 30 L88 65 L120 65 L120 45 L138 45 L138 65 L175 65 L175 35 L193 35 L193 65 L230 65 L230 50 L248 50 L248 65 L285 65 L285 28 L303 28 L303 65 L340 65 L340 42 L358 42 L358 65 L400 65 L400 100 Z"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 第3屏 历史身份 -->
+<section class="screen">
+  <svg class="bg-pattern br" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="none" stroke="#B02A2A" stroke-width="1"/><rect x="25" y="25" width="50" height="50" fill="none" stroke="#B02A2A" stroke-width="1"/><rect x="40" y="40" width="20" height="20" fill="#B02A2A"/></svg>
+  <span class="tag">传 承</span>
+  <h2>代代护身符</h2>
+  <div class="divider"></div>
+  <p>它是瑶家女子的手艺答卷，也是孩子的第一件平安符。</p>
+  <p>从千年迁徙的行囊，到代代相传的嫁妆，把信仰与祝福绣进每一寸布面。</p>
+  <div style="display:flex;gap:12px;margin-top:24px">
+    <div style="flex:1;text-align:center;padding:14px 8px;background:rgba(176,42,42,.08);border:1px solid rgba(176,42,42,.2);border-radius:4px">
+      <div style="font-size:24px;font-family:serif;color:var(--cinnabar)">母</div>
+      <div style="font-size:11px;opacity:.6;margin-top:4px">母亲的艺术</div>
+    </div>
+    <div style="flex:1;text-align:center;padding:14px 8px;background:rgba(200,149,74,.08);border:1px solid rgba(200,149,74,.2);border-radius:4px">
+      <div style="font-size:24px;font-family:serif;color:var(--ochre)">护</div>
+      <div style="font-size:11px;opacity:.6;margin-top:4px">孩童护身符</div>
+    </div>
+    <div style="flex:1;text-align:center;padding:14px 8px;background:rgba(30,58,82,.15);border:1px solid rgba(30,58,82,.3);border-radius:4px">
+      <div style="font-size:24px;font-family:serif;color:var(--indigo);filter:brightness(1.5)">史</div>
+      <div style="font-size:11px;opacity:.6;margin-top:4px">背上的史诗</div>
+    </div>
+  </div>
+</section>
+
+<!-- 第4屏 工序1 打样 -->
+<section class="screen">
+  <span class="tag">匠 心 · 反 面 挑 花</span>
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+    <div class="step-num">壹</div>
+    <h3 style="margin:0">打 样</h3>
+  </div>
+  <div class="divider"></div>
+  <p>八排瑶绣不打画稿，纹样存于绣娘记忆之中。</p>
+  <p>心中构图，落针成形，每一幅都是独一无二的手作。</p>
+  <div class="step-visual">
+    <svg width="180" height="80" viewBox="0 0 180 80">
+      <rect x="20" y="20" width="140" height="40" fill="none" stroke="#EDE6D8" stroke-width="1" opacity=".3" stroke-dasharray="4 3"/>
+      <circle cx="50" cy="40" r="3" fill="#B02A2A" opacity=".6"/>
+      <circle cx="80" cy="35" r="3" fill="#B02A2A" opacity=".6"/>
+      <circle cx="110" cy="45" r="3" fill="#B02A2A" opacity=".6"/>
+      <circle cx="140" cy="38" r="3" fill="#B02A2A" opacity=".6"/>
+      <text x="90" y="72" text-anchor="middle" fill="#C8954A" font-size="10" opacity=".6">心中有稿 · 落针成形</text>
+    </svg>
+  </div>
+  <p style="text-align:right;font-size:12px;opacity:.45;letter-spacing:1px">工序 1 / 5</p>
+</section>
+
+<!-- 第5屏 工序2 绷布 -->
+<section class="screen">
+  <span class="tag">匠 心 · 反 面 挑 花</span>
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+    <div class="step-num">贰</div>
+    <h3 style="margin:0">绷 布</h3>
+  </div>
+  <div class="divider"></div>
+  <p>将土布绷紧于竹制绣架之上。</p>
+  <p>刺绣全程反面朝上，从背面下针，正面自然成花。</p>
+  <div class="step-visual">
+    <svg width="180" height="80" viewBox="0 0 180 80">
+      <rect x="15" y="25" width="150" height="30" fill="rgba(237,230,216,.08)" stroke="#C8954A" stroke-width="1.5"/>
+      <line x1="15" y1="25" x2="15" y2="55" stroke="#704C37" stroke-width="3"/>
+      <line x1="165" y1="25" x2="165" y2="55" stroke="#704C37" stroke-width="3"/>
+      <text x="90" y="72" text-anchor="middle" fill="#C8954A" font-size="10" opacity=".6">竹架绷布 · 反面朝上</text>
+    </svg>
+  </div>
+  <p style="text-align:right;font-size:12px;opacity:.45;letter-spacing:1px">工序 2 / 5</p>
+</section>
+
+<!-- 第6屏 工序3 挑花 -->
+<section class="screen">
+  <span class="tag">匠 心 · 反 面 挑 花</span>
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+    <div class="step-num">叁</div>
+    <h3 style="margin:0">挑 花</h3>
+  </div>
+  <div class="divider"></div>
+  <p>反面下针，正面成花。</p>
+  <p>银针挑过经纬，一针一线织出盘王印、八角花等民族图腾。</p>
+  <div class="needle-area"><div class="thread"></div></div>
+  <p style="text-align:right;font-size:12px;opacity:.45;letter-spacing:1px">工序 3 / 5</p>
+</section>
+
+<!-- 第7屏 工序4 拼布 -->
+<section class="screen">
+  <span class="tag">匠 心 · 反 面 挑 花</span>
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+    <div class="step-num">肆</div>
+    <h3 style="margin:0">拼 布</h3>
+  </div>
+  <div class="divider"></div>
+  <p>将绣好的绣片与黑色土布拼接缝合。</p>
+  <p>组合为丁字形背带主体，上承肩背，下护孩童。</p>
+  <div class="step-visual">
+    <svg width="160" height="90" viewBox="0 0 160 90">
+      <rect x="45" y="5" width="70" height="25" fill="rgba(237,230,216,.15)" stroke="#EDE6D8" stroke-width="1" opacity=".6"/>
+      <rect x="30" y="28" width="100" height="55" fill="rgba(22,18,16,.6)" stroke="#161210" stroke-width="1"/>
+      <rect x="50" y="38" width="60" height="35" fill="none" stroke="#B02A2A" stroke-width="1" opacity=".7"/>
+      <line x1="50" y1="48" x2="110" y2="48" stroke="#B02A2A" stroke-width=".5" opacity=".5"/>
+      <line x1="50" y1="58" x2="110" y2="58" stroke="#B02A2A" stroke-width=".5" opacity=".5"/>
+      <text x="80" y="85" text-anchor="middle" fill="#C8954A" font-size="9" opacity=".6">丁字形 · 绣片拼接</text>
+    </svg>
+  </div>
+  <p style="text-align:right;font-size:12px;opacity:.45;letter-spacing:1px">工序 4 / 5</p>
+</section>
+
+<!-- 第8屏 工序5 坠穗 -->
+<section class="screen">
+  <span class="tag">匠 心 · 反 面 挑 花</span>
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+    <div class="step-num">伍</div>
+    <h3 style="margin:0">坠 穗</h3>
+  </div>
+  <div class="divider"></div>
+  <p>背带下端缀上黑白相间的穗花。</p>
+  <p>寓意首尾相护，护佑孩童平安安康。</p>
+  <div class="step-visual">
+    <svg width="140" height="90" viewBox="0 0 140 90">
+      <rect x="40" y="5" width="60" height="20" fill="rgba(22,18,16,.6)"/>
+      <rect x="25" y="22" width="90" height="35" fill="rgba(22,18,16,.8)"/>
+      <line x1="35" y1="57" x2="35" y2="80" stroke="#EDE6D8" stroke-width="2"/>
+      <line x1="45" y1="57" x2="45" y2="85" stroke="#161210" stroke-width="2"/>
+      <line x1="55" y1="57" x2="55" y2="78" stroke="#EDE6D8" stroke-width="2"/>
+      <line x1="65" y1="57" x2="65" y2="85" stroke="#161210" stroke-width="2"/>
+      <line x1="75" y1="57" x2="75" y2="80" stroke="#EDE6D8" stroke-width="2"/>
+      <line x1="85" y1="57" x2="85" y2="85" stroke="#161210" stroke-width="2"/>
+      <line x1="95" y1="57" x2="95" y2="78" stroke="#EDE6D8" stroke-width="2"/>
+      <line x1="105" y1="57" x2="105" y2="83" stroke="#161210" stroke-width="2"/>
+      <text x="70" y="98" text-anchor="middle" fill="#C8954A" font-size="9" opacity=".6">黑白穗花 · 首尾相护</text>
+    </svg>
+  </div>
+  <p style="text-align:right;font-size:12px;opacity:.45;letter-spacing:1px">工序 5 / 5 · 完成</p>
+</section>
+
+<!-- 第9屏 纹样密码（10个纹样） -->
+<section class="screen">
+  <svg class="bg-pattern tl" viewBox="0 0 100 100"><polygon points="50,5 61,30 88,20 72,44 95,50 72,56 88,80 61,70 50,95 39,70 12,80 28,56 5,50 28,44 12,20 39,30" fill="none" stroke="#B02A2A" stroke-width="1"/></svg>
+  <span class="tag">意 蕴</span>
+  <h2>绣纹密码</h2>
+  <div class="divider"></div>
+  <p style="font-size:13px;opacity:.65;margin-bottom:4px">点击纹样，解读瑶绣文化密码</p>
+  <div class="pattern-grid" id="patternGrid">
+    <div class="pattern-item" data-name="盘王印" data-desc="瑶族始祖盘王的神圣印记，是八排瑶最神圣的图腾。象征祖先护佑、代代相传，族群不忘根本。">
+      <svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" fill="none" stroke="#B02A2A" stroke-width="2.5"/><rect x="20" y="20" width="60" height="60" fill="none" stroke="#C8954A" stroke-width="1.5"/><rect x="32" y="32" width="36" height="36" fill="none" stroke="#B02A2A" stroke-width="1.5"/><rect x="42" y="42" width="16" height="16" fill="#B02A2A" opacity=".7"/><line x1="8" y1="50" x2="20" y2="50" stroke="#C8954A" stroke-width="1"/><line x1="80" y1="50" x2="92" y2="50" stroke="#C8954A" stroke-width="1"/><line x1="50" y1="8" x2="50" y2="20" stroke="#C8954A" stroke-width="1"/><line x1="50" y1="80" x2="50" y2="92" stroke="#C8954A" stroke-width="1"/></svg>
+      <div class="pattern-label">盘王印</div>
+    </div>
+    <div class="pattern-item" data-name="八角花" data-desc="象征天地八方、四季轮回。是瑶人对自然宇宙的观察与总结，八瓣对应八方，中心为太阳，祈愿万物生生不息。">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 59,28 82,18 72,41 95,50 72,59 82,82 59,72 50,95 41,72 18,82 28,59 5,50 28,41 18,18 41,28" fill="none" stroke="#B02A2A" stroke-width="2"/><polygon points="50,18 56,35 73,30 65,47 82,50 65,53 73,70 56,65 50,82 44,65 27,70 35,53 18,50 35,47 27,30 44,35" fill="none" stroke="#C8954A" stroke-width="1"/><circle cx="50" cy="50" r="7" fill="#B02A2A"/></svg>
+      <div class="pattern-label">八角花</div>
+    </div>
+    <div class="pattern-item" data-name="龙纹" data-desc="从黄河迁徙到南岭的族群记忆，化作菱形脉络绣在背带之上。龙脉不断，族群不忘，记录千年迁徙之路。">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,50 50,95 5,50" fill="none" stroke="#B02A2A" stroke-width="2.5"/><polygon points="50,18 82,50 50,82 18,50" fill="none" stroke="#C8954A" stroke-width="1.5"/><polygon points="50,32 68,50 50,68 32,50" fill="none" stroke="#B02A2A" stroke-width="1.5"/><polygon points="50,42 58,50 50,58 42,50" fill="#C8954A" opacity=".6"/><line x1="50" y1="5" x2="50" y2="18" stroke="#C8954A" stroke-width="1"/><line x1="50" y1="82" x2="50" y2="95" stroke="#C8954A" stroke-width="1"/></svg>
+      <div class="pattern-label">龙纹</div>
+    </div>
+    <div class="pattern-item" data-name="鱼纹" data-desc="象征子孙繁衍、生生不息。绣在背带上，愿孩子如鱼得水、顺遂长大，家族人丁兴旺、绵延不绝。">
+      <svg viewBox="0 0 100 100"><ellipse cx="42" cy="50" rx="28" ry="17" fill="none" stroke="#B02A2A" stroke-width="2"/><polygon points="70,50 92,35 92,65" fill="none" stroke="#B02A2A" stroke-width="2"/><circle cx="30" cy="45" r="3.5" fill="#B02A2A"/><path d="M38 50 Q52 40 62 50 Q52 60 38 50" fill="none" stroke="#C8954A" stroke-width="1.2"/><path d="M42 42 Q48 38 54 42" fill="none" stroke="#C8954A" stroke-width="1"/><path d="M42 58 Q48 62 54 58" fill="none" stroke="#C8954A" stroke-width="1"/><circle cx="80" cy="48" r="2" fill="#C8954A" opacity=".6"/><circle cx="85" cy="52" r="1.5" fill="#C8954A" opacity=".4"/></svg>
+      <div class="pattern-label">鱼纹</div>
+    </div>
+    <div class="pattern-item" data-name="虎爪纹" data-desc="瑶语称「修够」，象征力量与辟邪。虎爪威猛有力，护佑背上的孩童远离灾邪，平安健康成长。">
+      <svg viewBox="0 0 100 100"><path d="M18 82 L18 48 L26 48 L26 82 M34 82 L34 38 L42 38 L42 82 M50 82 L50 32 L58 32 L58 82 M66 82 L66 40 L74 40 L74 82 M82 82 L82 50 L90 50 L90 82" stroke="#B02A2A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 82 Q50 92 96 82" stroke="#C8954A" stroke-width="1.5" fill="none"/><circle cx="22" cy="45" r="2" fill="#C8954A"/><circle cx="38" cy="35" r="2" fill="#C8954A"/><circle cx="54" cy="29" r="2" fill="#C8954A"/><circle cx="70" cy="37" r="2" fill="#C8954A"/><circle cx="86" cy="47" r="2" fill="#C8954A"/></svg>
+      <div class="pattern-label">虎爪纹</div>
+    </div>
+    <div class="pattern-item" data-name="水车纹" data-desc="源自瑶山稻作文明，水流轮转、岁岁丰饶。象征农耕循环、生生不息，是对土地与丰收的感恩与祈愿。">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="#B02A2A" stroke-width="2"/><circle cx="50" cy="50" r="26" fill="none" stroke="#C8954A" stroke-width="1"/><line x1="50" y1="14" x2="50" y2="86" stroke="#B02A2A" stroke-width="1.5"/><line x1="14" y1="50" x2="86" y2="50" stroke="#B02A2A" stroke-width="1.5"/><line x1="24" y1="24" x2="76" y2="76" stroke="#B02A2A" stroke-width="1.5"/><line x1="76" y1="24" x2="24" y2="76" stroke="#B02A2A" stroke-width="1.5"/><circle cx="50" cy="50" r="6" fill="#B02A2A"/><rect x="46" y="10" width="8" height="8" fill="#C8954A" opacity=".6"/><rect x="46" y="82" width="8" height="8" fill="#C8954A" opacity=".6"/><rect x="10" y="46" width="8" height="8" fill="#C8954A" opacity=".6"/><rect x="82" y="46" width="8" height="8" fill="#C8954A" opacity=".6"/></svg>
+      <div class="pattern-label">水车纹</div>
+    </div>
+    <div class="pattern-item" data-name="万字纹" data-desc="「卍」字纹，瑶语称「万」，象征吉祥万福、永恒不灭。是瑶绣中最古老的纹样之一，寓意万事如意、福寿绵长。">
+      <svg viewBox="0 0 100 100"><path d="M40 15 L40 40 L15 40 L15 60 L40 60 L40 85 L60 85 L60 60 L85 60 L85 40 L60 40 L60 15 Z" fill="none" stroke="#B02A2A" stroke-width="2.5" stroke-linejoin="miter"/><path d="M40 15 L40 40 L15 40 L15 60 L40 60 L40 85 L60 85 L60 60 L85 60 L85 40 L60 40 L60 15 Z" fill="none" stroke="#C8954A" stroke-width="1" transform="translate(3,3)" opacity=".5"/><circle cx="50" cy="50" r="4" fill="#C8954A"/></svg>
+      <div class="pattern-label">万字纹</div>
+    </div>
+    <div class="pattern-item" data-name="回纹" data-desc="回字形纹样，象征连绵不断、吉利永长。由水纹演化而来，寓意福气如流水般绵延不绝，子孙万代传承。">
+      <svg viewBox="0 0 100 100"><rect x="12" y="12" width="76" height="76" fill="none" stroke="#B02A2A" stroke-width="2"/><rect x="22" y="22" width="56" height="56" fill="none" stroke="#C8954A" stroke-width="1.5"/><rect x="32" y="32" width="36" height="36" fill="none" stroke="#B02A2A" stroke-width="1.5"/><rect x="42" y="42" width="16" height="16" fill="none" stroke="#C8954A" stroke-width="1.5"/><path d="M12 12 L22 22 M88 12 L78 22 M12 88 L22 78 M88 88 L78 78" stroke="#C8954A" stroke-width="1" opacity=".5"/></svg>
+      <div class="pattern-label">回纹</div>
+    </div>
+    <div class="pattern-item" data-name="稻穗纹" data-desc="瑶山稻作文明的产物，象征五谷丰登、衣食无忧。绣在背带上，愿孩子一生温饱、岁岁有余，是对富足生活的向往。">
+      <svg viewBox="0 0 100 100"><path d="M50 90 L50 20" stroke="#B02A2A" stroke-width="2"/><path d="M50 30 Q35 25 28 15" stroke="#C8954A" stroke-width="1.5" fill="none"/><path d="M50 30 Q65 25 72 15" stroke="#C8954A" stroke-width="1.5" fill="none"/><path d="M50 45 Q35 40 25 32" stroke="#C8954A" stroke-width="1.5" fill="none"/><path d="M50 45 Q65 40 75 32" stroke="#C8954A" stroke-width="1.5" fill="none"/><path d="M50 60 Q38 55 30 48" stroke="#C8954A" stroke-width="1.5" fill="none"/><path d="M50 60 Q62 55 70 48" stroke="#C8954A" stroke-width="1.5" fill="none"/><ellipse cx="28" cy="15" rx="4" ry="7" fill="#B02A2A" opacity=".6" transform="rotate(-30 28 15)"/><ellipse cx="72" cy="15" rx="4" ry="7" fill="#B02A2A" opacity=".6" transform="rotate(30 72 15)"/><ellipse cx="25" cy="32" rx="4" ry="7" fill="#B02A2A" opacity=".6" transform="rotate(-30 25 32)"/><ellipse cx="75" cy="32" rx="4" ry="7" fill="#B02A2A" opacity=".6" transform="rotate(30 75 32)"/><ellipse cx="30" cy="48" rx="4" ry="7" fill="#B02A2A" opacity=".6" transform="rotate(-30 30 48)"/><ellipse cx="70" cy="48" rx="4" ry="7" fill="#B02A2A" opacity=".6" transform="rotate(30 70 48)"/><path d="M42 90 Q50 95 58 90" stroke="#C8954A" stroke-width="1" fill="none"/></svg>
+      <div class="pattern-label">稻穗纹</div>
+    </div>
+    <div class="pattern-item" data-name="太阳纹" data-desc="自然崇拜的核心符号，象征光明、温暖与生命之源。瑶人认为太阳哺育万物，绣于背带寓意孩子如旭日般朝气蓬勃。">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="18" fill="none" stroke="#B02A2A" stroke-width="2.5"/><circle cx="50" cy="50" r="10" fill="#B02A2A" opacity=".5"/><line x1="50" y1="10" x2="50" y2="25" stroke="#C8954A" stroke-width="2"/><line x1="50" y1="75" x2="50" y2="90" stroke="#C8954A" stroke-width="2"/><line x1="10" y1="50" x2="25" y2="50" stroke="#C8954A" stroke-width="2"/><line x1="75" y1="50" x2="90" y2="50" stroke="#C8954A" stroke-width="2"/><line x1="22" y1="22" x2="32" y2="32" stroke="#C8954A" stroke-width="2"/><line x1="68" y1="68" x2="78" y2="78" stroke="#C8954A" stroke-width="2"/><line x1="78" y1="22" x2="68" y2="32" stroke="#C8954A" stroke-width="2"/><line x1="32" y1="68" x2="22" y2="78" stroke="#C8954A" stroke-width="2"/><circle cx="50" cy="50" r="4" fill="#C8954A"/></svg>
+      <div class="pattern-label">太阳纹</div>
+    </div>
+  </div>
+</section>
+
+<!-- 第10屏 知识测验 -->
+<section class="screen">
+  <svg class="bg-pattern br" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#C8954A" stroke-width="1"/><circle cx="50" cy="50" r="28" fill="none" stroke="#C8954A" stroke-width="1"/><line x1="50" y1="10" x2="50" y2="90" stroke="#C8954A" stroke-width=".5"/><line x1="10" y1="50" x2="90" y2="50" stroke="#C8954A" stroke-width=".5"/></svg>
+  <span class="tag">互 动</span>
+  <h2>瑶绣知识测验</h2>
+  <div class="divider"></div>
+  <div id="quizContainer">
+    <div id="quizQuestion"></div>
+    <div id="quizOptions"></div>
+    <div class="quiz-explain" id="quizExplain"></div>
+    <button class="btn btn-small" id="quizNext" style="display:none">下一题 →</button>
+  </div>
+  <div id="quizResult" style="display:none" class="quiz-score">
+    <div class="score-num" id="scoreNum">0</div>
+    <p style="margin:14px 0" id="scoreText"></p>
+    <button class="btn btn-small btn-outline" onclick="resetQuiz()">重新挑战</button>
+  </div>
+</section>
+
+<!-- 第11屏 虚拟挑绣（4种图案可选） -->
+<section class="screen">
+  <span class="tag">互 动 体 验</span>
+  <h2>亲手挑花</h2>
+  <div class="divider"></div>
+  <p style="font-size:13px;opacity:.65;margin-bottom:10px">选择纹样，对照参考图点击绣布下针</p>
+  <div class="pattern-select" id="embPatternSelect">
+    <div class="pattern-sel-btn active" data-p="panwang">盘王印</div>
+    <div class="pattern-sel-btn" data-p="bajiao">八角花</div>
+    <div class="pattern-sel-btn" data-p="fish">鱼纹</div>
+    <div class="pattern-sel-btn" data-p="tiger">虎爪纹</div>
+  </div>
+  <div class="embroidery-box">
+    <div class="ref-wrap">
+      <div class="ref-label">参考图</div>
+      <div class="ref-grid" id="refGrid"></div>
+    </div>
+    <div class="draw-wrap">
+      <div class="draw-label">绣布（点击下针）</div>
+      <div class="draw-grid" id="drawGrid"></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:14px;display:flex;gap:8px;justify-content:center">
+    <button class="btn btn-small btn-outline" onclick="showHint()">💡 提示</button>
+    <button class="btn btn-small btn-outline" onclick="resetEmbroidery()">↺ 重置</button>
+  </div>
+  <div id="embroideryDone" style="display:none;text-align:center;margin-top:16px;padding:14px;background:rgba(176,42,42,.12);border:1px solid rgba(176,42,42,.3);border-radius:4px">
+    <p style="color:var(--cinnabar);font-weight:700;margin:0;font-size:15px">✓ 绣制完成！</p>
+    <p style="font-size:12px;margin:6px 0 0;opacity:.75">你已体验瑶绣反面挑花的匠心</p>
+  </div>
+</section>
+
+<!-- 第12屏 配色实验室（重做背带预览） -->
+<section class="screen">
+  <span class="tag">互 动 体 验</span>
+  <h2>瑶绣配色实验室</h2>
+  <div class="divider"></div>
+  <p style="font-size:13px;opacity:.65;margin-bottom:4px">点击配色方案，查看背带效果</p>
+  <div class="belt-stage">
+    <div class="belt-3d" id="belt3d">
+      <!-- 肩带部分 -->
+      <div class="belt-strap" id="beltStrap">
+        <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px">
+          <div style="width:6px;height:6px;border:1px solid currentColor;opacity:.5"></div>
+          <div style="width:6px;height:6px;border:1px solid currentColor;opacity:.5"></div>
+          <div style="width:6px;height:6px;border:1px solid currentColor;opacity:.5"></div>
+        </div>
+      </div>
+      <!-- 主体 -->
+      <div class="belt-main" id="beltMain">
+        <!-- 绣片区 -->
+        <div class="belt-embroider" id="beltEmbroider">
+          <div class="e-row">
+            <div class="e-unit" id="eu1"></div>
+            <div class="e-unit" id="eu2"></div>
+            <div class="e-unit" id="eu3"></div>
+          </div>
+          <div class="e-row">
+            <div class="e-unit" id="eu4"></div>
+            <div class="e-unit" id="eu5"></div>
+            <div class="e-unit" id="eu6"></div>
+          </div>
+          <div class="e-row">
+            <div class="e-unit" id="eu7"></div>
+            <div class="e-unit" id="eu8"></div>
+            <div class="e-unit" id="eu9"></div>
+          </div>
+        </div>
+        <!-- 穗子 -->
+        <div class="belt-tassels" id="beltTassels">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="color-swatches" id="colorSwatches">
+    <div class="swatch active" data-color="classic" style="background:linear-gradient(135deg,#EDE6D8 50%,#161210 50%)"><span>经典黑白</span></div>
+    <div class="swatch" data-color="cinnabar" style="background:linear-gradient(135deg,#161210 50%,#B02A2A 50%)"><span>瑶山朱红</span></div>
+    <div class="swatch" data-color="indigo" style="background:linear-gradient(135deg,#1E3A52 50%,#EDE6D8 50%)"><span>靛蓝雅致</span></div>
+    <div class="swatch" data-color="ochre" style="background:linear-gradient(135deg,#704C37 50%,#C8954A 50%)"><span>暖棕古朴</span></div>
+    <div class="swatch" data-color="jade" style="background:linear-gradient(135deg,#3A6B5A 50%,#EDE6D8 50%)"><span>瑶山青翠</span></div>
+  </div>
+  <p id="colorDesc" style="text-align:center;font-size:13px;margin-top:28px;opacity:.8;line-height:1.8;padding:0 10px">经典黑白：八排瑶最传统的配色，白线挑于黑布，古朴庄重，是瑶绣的本色。</p>
+</section>
+
+<!-- 第13屏 当代传承 -->
+<section class="screen">
+  <svg class="bg-pattern tl" viewBox="0 0 100 100"><path d="M40 15 L40 40 L15 40 L15 60 L40 60 L40 85 L60 85 L60 60 L85 60 L85 40 L60 40 L60 15 Z" fill="none" stroke="#B02A2A" stroke-width="1"/></svg>
+  <span class="tag">新 生</span>
+  <h2>绣出山海</h2>
+  <div class="divider"></div>
+  <p>老绣娘坚守经纬，年轻人带着纹样出山。</p>
+  <p>瑶绣不再只缝制于背带之上，在潮品、文创、数字媒介中重获新生。</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px">
+    <div style="padding:14px 10px;background:rgba(176,42,42,.08);border:1px solid rgba(176,42,42,.2);border-radius:4px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">👕</div>
+      <div style="font-size:12px;opacity:.8">国潮服饰</div>
+    </div>
+    <div style="padding:14px 10px;background:rgba(200,149,74,.08);border:1px solid rgba(200,149,74,.2);border-radius:4px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">📱</div>
+      <div style="font-size:12px;opacity:.8">数字文创</div>
+    </div>
+    <div style="padding:14px 10px;background:rgba(30,58,82,.15);border:1px solid rgba(30,58,82,.3);border-radius:4px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">🎒</div>
+      <div style="font-size:12px;opacity:.8">校园周边</div>
+    </div>
+    <div style="padding:14px 10px;background:rgba(58,107,90,.12);border:1px solid rgba(58,107,90,.3);border-radius:4px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">🏠</div>
+      <div style="font-size:12px;opacity:.8">家居美物</div>
+    </div>
+  </div>
+  <p style="margin-top:20px;font-size:13px;opacity:.55;text-align:center">一针一线，绣的是瑶山，也是时代。</p>
+</section>
+
+<!-- 第14屏 壁纸生成 -->
+<section class="screen">
+  <span class="tag">互 动</span>
+  <h2>瑶绣壁纸生成</h2>
+  <div class="divider"></div>
+  <p style="font-size:13px;opacity:.65;margin-bottom:4px">选择纹样</p>
+  <div class="choice-row" id="wpPattern">
+    <div class="choice-btn active" data-p="panwang">盘王印</div>
+    <div class="choice-btn" data-p="bajiao">八角花</div>
+    <div class="choice-btn" data-p="fish">鱼纹</div>
+    <div class="choice-btn" data-p="tiger">虎爪纹</div>
+    <div class="choice-btn" data-p="sun">太阳纹</div>
+  </div>
+  <p style="font-size:13px;opacity:.65;margin-bottom:4px">选择底色</p>
+  <div class="choice-row" id="wpColor">
+    <div class="choice-btn active" data-c="#161210">墨黑</div>
+    <div class="choice-btn" data-c="#EDE6D8">宣纸</div>
+    <div class="choice-btn" data-c="#B02A2A">朱红</div>
+    <div class="choice-btn" data-c="#1E3A52">靛蓝</div>
+    <div class="choice-btn" data-c="#704C37">赭石</div>
+    <div class="choice-btn" data-c="#3A6B5A">青翠</div>
+  </div>
+  <div class="wallpaper-preview" id="wpPreview" style="background:#161210">
+    <svg id="wpSvg" viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" fill="none" stroke="#EDE6D8" stroke-width="2.5"/><rect x="20" y="20" width="60" height="60" fill="none" stroke="#EDE6D8" stroke-width="1.5"/><rect x="42" y="42" width="16" height="16" fill="#EDE6D8" opacity=".7"/></svg>
+  </div>
+  <p style="text-align:center;font-size:11px;opacity:.45;margin-top:8px">长按预览图可保存至手机</p>
+</section>
+
+<!-- 第15屏 明信片生成（寄语可编辑） -->
+<section class="screen">
+  <svg class="bg-pattern br" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="none" stroke="#B02A2A" stroke-width="1"/><polygon points="50,20 65,50 50,80 35,50" fill="none" stroke="#C8954A" stroke-width="1"/></svg>
+  <span class="tag">互 动</span>
+  <h2>瑶绣明信片</h2>
+  <div class="divider"></div>
+  <input class="postcard-input" id="pcName" placeholder="请输入你的名字（最多8字）" maxlength="8">
+  <p style="font-size:13px;opacity:.65;margin:10px 0 4px">选择纹样</p>
+  <div class="choice-row" id="pcPattern">
+    <div class="choice-btn active" data-p="panwang">盘王印</div>
+    <div class="choice-btn" data-p="bajiao">八角花</div>
+    <div class="choice-btn" data-p="fish">鱼纹</div>
+    <div class="choice-btn" data-p="sun">太阳纹</div>
+  </div>
+  <p style="font-size:13px;opacity:.65;margin:10px 0 4px">寄语（可自行编辑）</p>
+  <input class="postcard-input" id="pcMsg" placeholder="输入你的寄语，如：非遗新生、青春挺膺" maxlength="16" value="非遗新生">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+    <span style="font-size:11px;opacity:.4;padding:4px 8px;border:1px solid rgba(237,230,216,.15);border-radius:2px;cursor:pointer" onclick="document.getElementById('pcMsg').value='非遗新生'">非遗新生</span>
+    <span style="font-size:11px;opacity:.4;padding:4px 8px;border:1px solid rgba(237,230,216,.15);border-radius:2px;cursor:pointer" onclick="document.getElementById('pcMsg').value='青春挺膺'">青春挺膺</span>
+    <span style="font-size:11px;opacity:.4;padding:4px 8px;border:1px solid rgba(237,230,216,.15);border-radius:2px;cursor:pointer" onclick="document.getElementById('pcMsg').value='背上的史诗'">背上的史诗</span>
+    <span style="font-size:11px;opacity:.4;padding:4px 8px;border:1px solid rgba(237,230,216,.15);border-radius:2px;cursor:pointer" onclick="document.getElementById('pcMsg').value='岁岁安康'">岁岁安康</span>
+    <span style="font-size:11px;opacity:.4;padding:4px 8px;border:1px solid rgba(237,230,216,.15);border-radius:2px;cursor:pointer" onclick="document.getElementById('pcMsg').value='一针一线绣山河'">一针一线绣山河</span>
+  </div>
+  <button class="btn" style="width:100%;margin-top:10px" onclick="generatePostcard()">✦ 生成明信片</button>
+  <div class="postcard-preview" id="pcPreview">
+    <div class="postcard-seal">瑶绣</div>
+    <div class="postcard-pattern" id="pcPatternSvg">
+      <svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="8" y="8" width="84" height="84" fill="none" stroke="#B02A2A" stroke-width="2.5"/><rect x="20" y="20" width="60" height="60" fill="none" stroke="#B02A2A" stroke-width="1.5"/><rect x="42" y="42" width="16" height="16" fill="#B02A2A" opacity=".7"/></svg>
+    </div>
+    <div class="postcard-name" id="pcNameShow">你的名字</div>
+    <div class="postcard-msg" id="pcMsgShow">非遗新生</div>
+    <div class="postcard-footer">连南瑶绣背带科普H5 · 背上的史诗</div>
+  </div>
+</section>
+
+<!-- 第16屏 尾页 -->
+<section class="screen" style="align-items:center;text-align:center">
+  <div class="end-ornament">
+    <div class="eo1"></div>
+    <div class="eo2"></div>
+    <div class="eo3"></div>
+    <div class="eo4"></div>
+  </div>
+  <h2 style="color:var(--ivory);justify-content:center">让背上的史诗</h2>
+  <h2 style="color:var(--cinnabar);justify-content:center;margin-bottom:20px">继续向前</h2>
+  <div style="width:60px;height:1px;background:var(--ochre);margin:8px auto 20px;opacity:.5"></div>
+  <p>一针一线，绣的是瑶山，也是时代。</p>
+  <p>非遗新生，青春挺膺。</p>
+  <button class="btn btn-gold" style="margin-top:30px" onclick="showShare()">分享给更多人</button>
+  <p style="margin-top:36px;font-size:11px;opacity:.35;letter-spacing:2px">广东高校网络媒体展示节 · 粤易创新赛道</p>
+</section>
+
+<!-- 纹样弹窗 -->
+<div class="modal-overlay" id="patternModal">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal()">×</span>
+    <svg class="modal-pattern" id="modalPattern" viewBox="0 0 100 100"></svg>
+    <h3 id="modalTitle" style="text-align:center"></h3>
+    <p id="modalDesc"></p>
+  </div>
+</div>
+
+<!-- 分享提示 -->
+<div class="share-tip" id="shareTip" onclick="this.classList.remove('show')">
+  <div class="arrow">↗</div>
+  <p>点击右上角「···」</p>
+  <p>分享给更多朋友</p>
+  <p style="font-size:12px;opacity:.5;margin-top:14px">点击任意处关闭</p>
+</div>
+
+<script>
+// 进度条
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  const p=(window.scrollY/h)*100;
+  document.getElementById('progressBar').style.width=p+'%';
+});
+
+// 纹样SVG库（用于弹窗、壁纸、明信片）
+const patternSvgs={
+  panwang:'<rect x="8" y="8" width="84" height="84" fill="none" stroke="C" stroke-width="2.5"/><rect x="20" y="20" width="60" height="60" fill="none" stroke="C" stroke-width="1.5"/><rect x="42" y="42" width="16" height="16" fill="C" opacity=".7"/>',
+  bajiao:'<polygon points="50,5 59,28 82,18 72,41 95,50 72,59 82,82 59,72 50,95 41,72 18,82 28,59 5,50 28,41 18,18 41,28" fill="none" stroke="C" stroke-width="2"/><circle cx="50" cy="50" r="7" fill="C"/>',
+  fish:'<ellipse cx="42" cy="50" rx="28" ry="17" fill="none" stroke="C" stroke-width="2"/><polygon points="70,50 92,35 92,65" fill="none" stroke="C" stroke-width="2"/><circle cx="30" cy="45" r="3.5" fill="C"/>',
+  tiger:'<path d="M18 82 L18 48 L26 48 L26 82 M34 82 L34 38 L42 38 L42 82 M50 82 L50 32 L58 32 L58 82 M66 82 L66 40 L74 40 L74 82 M82 82 L82 50 L90 50 L90 82" stroke="C" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  sun:'<circle cx="50" cy="50" r="18" fill="none" stroke="C" stroke-width="2.5"/><circle cx="50" cy="50" r="10" fill="C" opacity=".5"/><line x1="50" y1="10" x2="50" y2="25" stroke="C" stroke-width="2"/><line x1="50" y1="75" x2="50" y2="90" stroke="C" stroke-width="2"/><line x1="10" y1="50" x2="25" y2="50" stroke="C" stroke-width="2"/><line x1="75" y1="50" x2="90" y2="50" stroke="C" stroke-width="2"/><line x1="22" y1="22" x2="32" y2="32" stroke="C" stroke-width="2"/><line x1="68" y1="68" x2="78" y2="78" stroke="C" stroke-width="2"/><line x1="78" y1="22" x2="68" y2="32" stroke="C" stroke-width="2"/><line x1="32" y1="68" x2="22" y2="78" stroke="C" stroke-width="2"/>'
+};
+
+// 纹样弹窗
+document.querySelectorAll('.pattern-item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    document.getElementById('modalTitle').textContent=item.dataset.name;
+    document.getElementById('modalDesc').textContent=item.dataset.desc;
+    const svg=item.querySelector('svg').innerHTML;
+    document.getElementById('modalPattern').innerHTML=svg;
+    document.getElementById('patternModal').classList.add('active');
+  });
+});
+function closeModal(){document.getElementById('patternModal').classList.remove('active')}
+document.getElementById('patternModal').addEventListener('click',e=>{
+  if(e.target.id==='patternModal')closeModal();
+});
+
+// 知识测验
+const quizData=[
+  {q:"瑶绣背带的经典形制是？",opts:["十字形","丁字形","一字形","圆形"],ans:1,exp:"瑶绣背带为丁字形，上承肩背，下护孩童，是八排瑶的经典形制。"},
+  {q:"八排瑶刺绣的核心技法特点是？",opts:["正面绣","反面挑花","双面绣","贴布绣"],ans:1,exp:"八排瑶绣采用反面挑花技法，从背面下针，正面自然形成几何纹样。"},
+  {q:"盘王印纹样象征什么？",opts:["财富","祖先护佑","爱情","丰收"],ans:1,exp:"盘王印是瑶族始祖盘王的神圣印记，象征祖先护佑、代代相传。"},
+  {q:"瑶绣背带下端的黑白穗花寓意是？",opts:["装饰美观","首尾安康护佑孩童","区分等级","纪念先人"],ans:1,exp:"黑白穗花寓意首尾相护，护佑孩童平安安康。"},
+  {q:"以下哪个不是瑶绣传统纹样？",opts:["盘王印","八角花","龙纹","缠枝莲"],ans:3,exp:"缠枝莲是汉族传统纹样，瑶绣以几何抽象纹样为主，如盘王印、八角花、龙纹等。"}
+];
+let qIdx=0,score=0,answered=false;
+function renderQuiz(){
+  answered=false;
+  const q=quizData[qIdx];
+  document.getElementById('quizQuestion').innerHTML=`<p style="font-size:16px;font-weight:600;margin-bottom:14px">${qIdx+1}. ${q.q}</p>`;
+  const optsHtml=q.opts.map((o,i)=>`<div class="quiz-option" data-i="${i}" onclick="selectOption(${i})">${String.fromCharCode(65+i)}. ${o}</div>`).join('');
+  document.getElementById('quizOptions').innerHTML=optsHtml;
+  document.getElementById('quizExplain').classList.remove('show');
+  document.getElementById('quizNext').style.display='none';
+}
+function selectOption(i){
+  if(answered)return;
+  answered=true;
+  const q=quizData[qIdx];
+  const opts=document.querySelectorAll('.quiz-option');
+  opts.forEach((o,idx)=>{
+    if(idx===q.ans)o.classList.add('correct');
+    if(idx===i&&i!==q.ans)o.classList.add('wrong');
+  });
+  if(i===q.ans)score++;
+  const exp=document.getElementById('quizExplain');
+  exp.textContent='解析：'+q.exp;
+  exp.classList.add('show');
+  document.getElementById('quizNext').style.display='inline-block';
+  document.getElementById('quizNext').textContent=qIdx<quizData.length-1?'下一题 →':'查看成绩';
+}
+document.getElementById('quizNext').addEventListener('click',()=>{
+  qIdx++;
+  if(qIdx<quizData.length)renderQuiz();
+  else showQuizResult();
+});
+function showQuizResult(){
+  document.getElementById('quizContainer').style.display='none';
+  document.getElementById('quizResult').style.display='block';
+  document.getElementById('scoreNum').textContent=score+'/'+quizData.length;
+  let t='';
+  if(score===quizData.length)t='瑶绣文化达人！你对瑶绣了如指掌';
+  else if(score>=3)t='瑶绣爱好者！了解不少，继续加油';
+  else if(score>=2)t='入门学徒！再多看看绣纹密码吧';
+  else t='新同学！回去复习一下瑶绣知识吧';
+  document.getElementById('scoreText').textContent=t;
+}
+function resetQuiz(){
+  qIdx=0;score=0;
+  document.getElementById('quizContainer').style.display='block';
+  document.getElementById('quizResult').style.display='none';
+  renderQuiz();
+}
+renderQuiz();
+
+// 虚拟挑绣 - 4种图案点阵
+const embPatterns={
+  panwang:[
+    [1,1,1,1,1,1,1,1],
+    [1,0,0,0,0,0,0,1],
+    [1,0,1,1,1,1,0,1],
+    [1,0,1,0,0,1,0,1],
+    [1,0,1,0,0,1,0,1],
+    [1,0,1,1,1,1,0,1],
+    [1,0,0,0,0,0,0,1],
+    [1,1,1,1,1,1,1,1]
+  ],
+  bajiao:[
+    [0,0,0,1,1,0,0,0],
+    [0,0,1,1,1,1,0,0],
+    [0,1,1,0,0,1,1,0],
+    [1,1,0,1,1,0,1,1],
+    [1,1,0,1,1,0,1,1],
+    [0,1,1,0,0,1,1,0],
+    [0,0,1,1,1,1,0,0],
+    [0,0,0,1,1,0,0,0]
+  ],
+  fish:[
+    [0,0,0,0,0,0,0,0],
+    [0,0,1,1,1,0,1,0],
+    [0,1,1,0,1,1,1,1],
+    [1,1,0,0,0,1,1,1],
+    [1,1,0,0,0,1,1,1],
+    [0,1,1,0,1,1,1,1],
+    [0,0,1,1,1,0,1,0],
+    [0,0,0,0,0,0,0,0]
+  ],
+  tiger:[
+    [0,0,0,0,0,0,0,0],
+    [0,1,0,1,0,1,0,0],
+    [0,1,0,1,0,1,0,0],
+    [1,1,1,1,1,1,1,0],
+    [1,1,1,1,1,1,1,0],
+    [0,1,0,1,0,1,0,0],
+    [0,1,0,1,0,1,0,0],
+    [1,1,1,1,1,1,1,1]
+  ]
+};
+let currentEmbPattern='panwang';
+function initEmbroidery(){
+  const pattern=embPatterns[currentEmbPattern];
+  const ref=document.getElementById('refGrid');
+  const draw=document.getElementById('drawGrid');
+  ref.innerHTML='';draw.innerHTML='';
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+    const rc=document.createElement('div');
+    rc.className='ref-cell'+(pattern[r][c]?' on':'');
+    ref.appendChild(rc);
+    const dc=document.createElement('div');
+    dc.className='draw-cell';
+    dc.dataset.r=r;dc.dataset.c=c;
+    dc.addEventListener('click',()=>stitchCell(dc,r,c));
+    draw.appendChild(dc);
+  }
+  document.getElementById('embroideryDone').style.display='none';
+}
+function stitchCell(cell,r,c){
+  const pattern=embPatterns[currentEmbPattern];
+  if(!pattern[r][c])return;
+  if(cell.classList.contains('stitched'))return;
+  cell.classList.add('stitched');
+  checkEmbroidery();
+}
+function checkEmbroidery(){
+  const pattern=embPatterns[currentEmbPattern];
+  const cells=document.querySelectorAll('.draw-cell.stitched');
+  let total=0;
+  pattern.forEach(row=>row.forEach(v=>{if(v)total++;}));
+  if(cells.length>=total){
+    document.getElementById('embroideryDone').style.display='block';
+  }
+}
+function showHint(){
+  const pattern=embPatterns[currentEmbPattern];
+  const cells=document.querySelectorAll('.draw-cell');
+  for(let cell of cells){
+    const r=+cell.dataset.r,c=+cell.dataset.c;
+    if(pattern[r][c]&&!cell.classList.contains('stitched')){
+      cell.classList.add('hint');
+      setTimeout(()=>cell.classList.remove('hint'),1800);
+      break;
+    }
+  }
+}
+function resetEmbroidery(){initEmbroidery()}
+document.querySelectorAll('#embPatternSelect .pattern-sel-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#embPatternSelect .pattern-sel-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentEmbPattern=btn.dataset.p;
+    initEmbroidery();
+  });
+});
+initEmbroidery();
+
+// 配色实验室 - 5套配色
+const colorSchemes={
+  classic:{strap:'#EDE6D8',main:'#161210',pattern:'#EDE6D8',tassel1:'#EDE6D8',tassel2:'#161210',desc:'经典黑白：八排瑶最传统的配色，白线挑于黑布，古朴庄重，是瑶绣的本色。'},
+  cinnabar:{strap:'#161210',main:'#161210',pattern:'#B02A2A',tassel1:'#B02A2A',tassel2:'#161210',desc:'瑶山朱红：红色是瑶绣中最尊贵的颜色，象征喜庆与力量，热烈而庄重。'},
+  indigo:{strap:'#EDE6D8',main:'#1E3A52',pattern:'#EDE6D8',tassel1:'#EDE6D8',tassel2:'#1E3A52',desc:'靛蓝雅致：靛蓝染布是岭南传统工艺，清雅含蓄，别具山泽韵味。'},
+  ochre:{strap:'#C8954A',main:'#704C37',pattern:'#C8954A',tassel1:'#C8954A',tassel2:'#704C37',desc:'暖棕古朴：大地色系温暖厚重，如瑶山泥土般质朴深沉，岁月感十足。'},
+  jade:{strap:'#EDE6D8',main:'#3A6B5A',pattern:'#EDE6D8',tassel1:'#EDE6D8',tassel2:'#3A6B5A',desc:'瑶山青翠：取自瑶山翠竹与溪水之色，清新自然，寓意山林哺育万物。'}
+};
+function applyColorScheme(name){
+  const s=colorSchemes[name];
+  document.getElementById('beltStrap').style.background=s.strap;
+  document.getElementById('beltStrap').style.color=s.pattern;
+  document.getElementById('beltMain').style.background=s.main;
+  document.querySelectorAll('.e-unit').forEach(u=>{
+    u.style.border='1px solid '+s.pattern;
+    u.style.opacity='.7';
+  });
+  // 绣片中心纹样更丰富
+  document.getElementById('eu1').style.background=s.pattern;
+  document.getElementById('eu1').style.opacity='.3';
+  document.getElementById('eu5').style.background=s.pattern;
+  document.getElementById('eu5').style.opacity='.5';
+  document.getElementById('eu9').style.background=s.pattern;
+  document.getElementById('eu9').style.opacity='.3';
+  const tassels=document.querySelectorAll('#beltTassels span');
+  tassels.forEach((t,i)=>{
+    t.style.background=i%2===0?s.tassel1:s.tassel2;
+  });
+  document.getElementById('colorDesc').textContent=s.desc;
+}
+document.querySelectorAll('#colorSwatches .swatch').forEach(s=>{
+  s.addEventListener('click',()=>{
+    document.querySelectorAll('#colorSwatches .swatch').forEach(x=>x.classList.remove('active'));
+    s.classList.add('active');
+    applyColorScheme(s.dataset.color);
+  });
+});
+applyColorScheme('classic');
+
+// 壁纸生成
+let wpP='panwang',wpC='#161210';
+function updateWallpaper(){
+  const stroke=wpC==='#EDE6D8'?'#161210':'#EDE6D8';
+  document.getElementById('wpPreview').style.background=wpC;
+  document.getElementById('wpSvg').innerHTML=patternSvgs[wpP].replaceAll('C',stroke);
+}
+document.querySelectorAll('#wpPattern .choice-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#wpPattern .choice-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');wpP=b.dataset.p;updateWallpaper();
+  });
+});
+document.querySelectorAll('#wpColor .choice-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#wpColor .choice-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');wpC=b.dataset.c;updateWallpaper();
+  });
+});
+
+// 明信片生成（寄语可编辑）
+let pcP='panwang';
+document.querySelectorAll('#pcPattern .choice-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#pcPattern .choice-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');pcP=b.dataset.p;
+  });
+});
+function generatePostcard(){
+  const name=document.getElementById('pcName').value.trim()||'你的名字';
+  const msg=document.getElementById('pcMsg').value.trim()||'非遗新生';
+  document.getElementById('pcNameShow').textContent=name;
+  document.getElementById('pcMsgShow').textContent=msg;
+  document.getElementById('pcPatternSvg').innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%">'+patternSvgs[pcP].replaceAll('C','#B02A2A')+'</svg>';
+  document.getElementById('pcPreview').style.display='block';
+  setTimeout(()=>document.getElementById('pcPreview').scrollIntoView({behavior:'smooth',block:'center'}),100);
+}
+
+// 分享
+function showShare(){document.getElementById('shareTip').classList.add('show')}
+</script>
+</body>
+</html>
